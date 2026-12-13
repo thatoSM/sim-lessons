@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'lesson-5'))
 
 from controller import WaypointController  # noqa: E402,F401  (re-exported for compare.py)
-from env import TOLERANCE, observe, scale_action  # noqa: E402
+from env import TOLERANCE, GoToGoalEnv, observe, scale_action  # noqa: E402
 
 
 class RLController:
@@ -42,4 +42,10 @@ class RLController:
 
 def load_model(path):
     from stable_baselines3 import PPO  # imported here so env.py users do not need it
-    return PPO.load(path, device='cpu')
+    # WHY custom_objects: a saved model also contains pickled numpy arrays and functions, which fail to
+    # load when numpy or Python differs between the PC that trained it and the one that loads it
+    # (Ubuntu 24.04 has numpy 1.x). Replacing them is the documented fix; only the network weights matter.
+    spaces = GoToGoalEnv()
+    return PPO.load(path, device='cpu', custom_objects={
+        'observation_space': spaces.observation_space, 'action_space': spaces.action_space,
+        'lr_schedule': lambda _: 0.0, 'clip_range': lambda _: 0.0})
