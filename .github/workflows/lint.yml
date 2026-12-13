@@ -75,3 +75,16 @@ jobs:
             ros-jazzy-ament-cmake-gtest ros-jazzy-geometry-msgs ros-jazzy-nav-msgs
       - name: colcon build, test, benchmark, run
         run: bash ci/cpp_build.sh
+
+  # Lesson 8: Stable-Baselines3 on CPU. A tiny training run plus the RL follower in real ROS.
+  rl:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Python tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3-pip python3-venv
+      - name: Lesson 8 checks
+        run: bash ci/rl_checks.sh
