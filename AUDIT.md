@@ -100,7 +100,7 @@ Also fixed: a timing race in the Lesson 7 CI script (`ros2 param get` ran 5 s af
 
 ## Lesson 11 (sim-to-real prep)
 
-Names checked: `gpiozero` 2.x signatures read from the installed package (`Motor(forward, backward, *, enable, pwm)`, `DigitalInputDevice(pin, *, pull_up)`, `when_activated`) and exercised against gpiozero's own mock pins (`MockFactory(pin_class=MockPWMPin)`); `vision`-free, only `nav_msgs/Odometry`, `geometry_msgs/Twist` and `tf2_ros.TransformBroadcaster`.
+Names checked: `gpiozero` 2.x signatures read from the installed package (`Motor(forward, backward, *, enable, pwm)`, `DigitalInputDevice(pin, *, pull_up)`, `when_activated`) and exercised against gpiozero's own mock pins (`MockFactory(pin_class=MockPWMPin)`); message types `nav_msgs/Odometry`, `geometry_msgs/Twist` and `tf2_ros.TransformBroadcaster`.
 
 CI job `sim2real` (real `ros:jazzy` container, CPU): 26 unit tests (physics ranges and seeding, the randomised Gymnasium env incl. `check_env`, latency and slip really slow the robot, noise affects only observations, odometry maths, watchdog, NaN/limit clamping, mock hardware with a fake clock, the GPIO layer on mock pins incl. pin file validity); the exercise starter fails and the solution passes; a 2048-step randomised training run and the before/after table with the shipped models; `robot_driver.py` in real ROS 2 against `check_driver.py` (moves, 50 Hz odom, watchdog stop, NaN ignored, speed clamp); the Lesson 5 PID follower and the Lesson 8 `rl_follower.py` with the randomised-training model both finish a small square through the driver (the RL one on the "realistic" imperfect mock robot).
 
