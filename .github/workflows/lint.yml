@@ -24,3 +24,16 @@ jobs:
           $r = Invoke-ScriptAnalyzer -Path lesson-0/setup.ps1 -Severity Error,Warning -ExcludeRule PSAvoidUsingWriteHost
           $r | Format-Table -AutoSize
           if ($r) { exit 1 }
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'  # same as Ubuntu 24.04
+      - name: Ruff and byte-compile
+        run: |
+          pip install ruff
+          ruff check lesson-*/
+          python -m compileall -q lesson-*/  # catches syntax errors; ROS is not installed here so nothing is run
