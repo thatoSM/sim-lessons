@@ -5,7 +5,6 @@ import sys
 import rclpy
 from geometry_msgs.msg import PoseStamped
 from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
-from nav_params import START_X, START_Y, START_YAW
 
 
 def make_pose(x, y, yaw=0.0):
@@ -20,6 +19,16 @@ def make_pose(x, y, yaw=0.0):
     return pose
 
 
+def wait_for_nav2(navigator):
+    """Block until Nav2 is up AND AMCL has said where the robot is."""
+    # WHY the odd argument: with the default, waitUntilNav2Active() re-sends a made-up start pose of
+    # (0, 0), which would move AMCL's guess of where the robot is. 'robot_localization' makes it
+    # skip that step. Nav2 itself still uses AMCL; we wait for AMCL's first answer ourselves below.
+    navigator.waitUntilNav2Active(localizer='robot_localization')
+    while not navigator.initial_pose_received:  # becomes True when AMCL publishes amcl_pose
+        rclpy.spin_once(navigator, timeout_sec=0.5)
+
+
 def main():
     x = float(sys.argv[1]) if len(sys.argv) > 1 else 3.0
     y = float(sys.argv[2]) if len(sys.argv) > 2 else 2.0
@@ -27,11 +36,8 @@ def main():
 
     rclpy.init()
     navigator = BasicNavigator()
-    # WHY: waitUntilNav2Active() keeps re-sending this pose until AMCL answers. Without it, it would send
-    # (0, 0), which is the wrong place for our robot.
-    navigator.setInitialPose(make_pose(START_X, START_Y, START_YAW))
     print('Waiting for Nav2 to be ready (map, localization, planner, controller)...')
-    navigator.waitUntilNav2Active()
+    wait_for_nav2(navigator)
 
     print(f'Going to x={x} y={y} yaw={yaw}')
     navigator.goToPose(make_pose(x, y, yaw))

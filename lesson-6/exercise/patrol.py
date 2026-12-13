@@ -11,11 +11,11 @@ from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
 
 # WHY: make_pose lives one folder up in nav_goal.py
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-from nav_goal import make_pose  # noqa: E402
+from nav_goal import make_pose, wait_for_nav2  # noqa: E402
 
 HOME = (-3.0, -2.0)
 # TODO 1: add two more (x, y) spots. They must be on free floor: look at map/map.pgm or RViz.
-SPOTS = [(3.0, 2.0)]
+SPOTS = [(-3.5, 3.0)]
 
 
 def go(navigator, x, y):
@@ -29,7 +29,7 @@ def go(navigator, x, y):
 def main():
     rclpy.init()
     navigator = BasicNavigator()
-    navigator.waitUntilNav2Active()
+    wait_for_nav2(navigator)
 
     # TODO 2: visit every spot in SPOTS in order using go(). If go() returns False, print a
     #         message and stop the patrol with `break`.

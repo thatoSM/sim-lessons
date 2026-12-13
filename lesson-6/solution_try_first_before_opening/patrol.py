@@ -11,10 +11,10 @@ from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
 
 # WHY: make_pose lives one folder up in nav_goal.py
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-from nav_goal import make_pose  # noqa: E402
+from nav_goal import make_pose, wait_for_nav2  # noqa: E402
 
 HOME = (-3.0, -2.0)
-SPOTS = [(3.0, 2.0), (-3.5, 3.0), (3.5, -3.0)]
+SPOTS = [(-3.5, 3.0), (3.5, -3.0), (3.5, 3.0)]
 
 
 def go(navigator, x, y):
@@ -28,20 +28,23 @@ def go(navigator, x, y):
 def main():
     rclpy.init()
     navigator = BasicNavigator()
-    navigator.waitUntilNav2Active()
+    wait_for_nav2(navigator)
 
+    ok = True
     for i, (x, y) in enumerate(SPOTS, start=1):
         print(f'Spot {i} of {len(SPOTS)}: ({x}, {y})')
         if not go(navigator, x, y):
             print('Could not reach it, ending the patrol.')
+            ok = False
             break
     else:
         # for/else: this runs only when the loop finished WITHOUT break
         print('Patrol done, going home')
-        go(navigator, *HOME)
+        ok = go(navigator, *HOME)
 
     navigator.destroyNode()
     rclpy.try_shutdown()
+    sys.exit(0 if ok else 1)  # a non-zero exit lets CI notice a failed patrol
 
 
 if __name__ == '__main__':
