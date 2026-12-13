@@ -103,3 +103,18 @@ jobs:
             ros-jazzy-vision-msgs ros-jazzy-ros-gz-sim ros-jazzy-ros-gz-bridge ros-jazzy-robot-state-publisher
       - name: Lesson 9 checks
         run: bash ci/detector_checks.sh
+
+  # Lesson 10: language model proposes, allow-list decides. Mock planner, so no API key or network.
+  commander:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            python3-pip python3-venv \
+            ros-jazzy-nav2-bringup ros-jazzy-nav2-simple-commander
+      - name: Lesson 10 checks
+        run: bash ci/commander_checks.sh

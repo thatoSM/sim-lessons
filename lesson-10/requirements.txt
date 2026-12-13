@@ -1,0 +1,2 @@
+# The key goes in a file called .env (never commit it): GEMINI_API_KEY=...  See .env.example
+google-genai

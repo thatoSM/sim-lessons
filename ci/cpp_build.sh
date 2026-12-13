@@ -41,7 +41,10 @@ cp lesson-7/solution_try_first_before_opening/follow_waypoints.cpp "$WS/src/foll
 (cd "$WS" && colcon build --packages-select follower_cpp)
 "$BIN/follow_waypoints" --ros-args -p max_turn:=0.5 &
 NODE=$!
-sleep 5
-ros2 param get /follower max_turn | tee /tmp/max_turn.txt
+# WHY a retry loop: on a slow CI machine the node can take more than 5 s before ros2 can find it
+for _ in 1 2 3 4 5 6; do
+  sleep 5
+  ros2 param get /follower max_turn | tee /tmp/max_turn.txt && break
+done
 kill "$NODE" || true
 grep -q "0.5" /tmp/max_turn.txt

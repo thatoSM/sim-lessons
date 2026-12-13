@@ -83,3 +83,17 @@ CI job `detector` (real `ros:jazzy` container, CPU, no downloads): `check_urdf` 
 - `use_gpu:=true` with `onnxruntime-gpu` under WSL (CUDA 12 + cuDNN). Not needed for the lesson.
 - Your own `best.onnx` from road-scene-detector with `road_scene.names` (order must match `roadscene/classes.py`).
 - `rqt_image_view` showing `/detections/image`.
+
+## Lesson 10 (language to actions, safety allow-list)
+
+`google-genai` names were checked by building the real objects offline with the installed package (`FunctionDeclaration`, `Schema` with `enum`, `minimum`, `maximum`, `min_items`, `GenerateContentConfig(automatic_function_calling=AutomaticFunctionCallingConfig(disable=True))`, `response.function_calls`); the same call style as the Jarvis project's `brain.py`. The Gemini call itself needs a key and the network, so it was never made.
+
+CI job `commander` (real `ros:jazzy` container, mock planner, no key, no network): 27 unit tests (every unsafe case: unknown action, unknown place, out-of-range, wrong types incl. `True` and `NaN`, extra or missing parameters, too many steps, a plan with one bad step is dropped whole, a hallucinated function from a fake Gemini client, a text-only answer, no `subprocess`/`eval`/`exec` in the lesson, every place on free floor of the Lesson 6 map); exercise starter fails and solution passes; the commander rejects unsafe commands with exit code 2; and the commander drives the pretend robot through the full Nav2 stack (go to kitchen, rotate, come home) while a rejected command does not move it.
+
+Also fixed: a timing race in the Lesson 7 CI script (`ros2 param get` ran 5 s after starting the node and failed once with "Node not found"); it now retries.
+
+### Needs PC testing (L10)
+
+- A real Gemini call with your key: that the model really answers with function calls for your sentences (`python3 commander.py --dry-run`), and the free-tier rate limits. The default model name `gemini-2.5-flash` may change.
+- The commander against Gazebo and RViz: `rotate` (cmd_vel for angle / speed seconds, open loop, so the angle is only approximate on a real robot), `go_to` for all five places, and the `--confirm` prompt.
+- The `.env` handling in WSL (file in `lesson-10`, no stray spaces).
