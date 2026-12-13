@@ -1,0 +1,10 @@
+# Settings for the node named "follower". Edit, then relaunch (or use `ros2 param set /follower kp 3.0`).
+follower:
+  ros__parameters:
+    kp: 2.0
+    ki: 0.0
+    kd: 0.2
+    max_speed: 0.4
+    tolerance: 0.1
+    # x1, y1, x2, y2 ... in metres, measured from where the robot spawned (the odom frame)
+    waypoints: [2.0, 0.0, 2.0, 2.0, 0.0, 2.0, 0.0, 0.0]

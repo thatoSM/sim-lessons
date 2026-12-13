@@ -37,6 +37,11 @@ jobs:
           pip install ruff
           ruff check lesson-*/
           python -m compileall -q lesson-*/  # catches syntax errors; ROS is not installed here so nothing is run
+      - name: Lesson 5 offline tests (PID, controller, exercise solution)
+        run: |
+          cd lesson-5
+          python -m unittest discover tests
+          python check_exercise.py solution_try_first_before_opening/line_follower.py
 
   # Runs the files against a real ROS 2 Jazzy install (no GPU, so nothing is simulated)
   ros-checks:
