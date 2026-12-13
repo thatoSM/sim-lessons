@@ -118,3 +118,16 @@ jobs:
             ros-jazzy-nav2-bringup ros-jazzy-nav2-simple-commander
       - name: Lesson 10 checks
         run: bash ci/commander_checks.sh
+
+  # Lesson 11: domain randomisation, and the robot driver with mock hardware in real ROS 2
+  sim2real:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends python3-pip python3-venv
+      - name: Lesson 11 checks
+        run: bash ci/sim2real_checks.sh

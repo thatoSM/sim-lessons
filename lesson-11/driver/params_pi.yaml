@@ -1,0 +1,12 @@
+# Settings for the real robot. Measure YOUR robot: wheel diameter, distance between wheel centres, slots on the disc.
+robot_driver:
+  ros__parameters:
+    backend: gpio
+    wheel_radius: 0.0325
+    wheel_separation: 0.15
+    ticks_per_rev: 20
+    max_linear: 0.4
+    max_angular: 1.5
+    max_wheel_speed: 0.45
+    cmd_timeout: 0.5
+    publish_tf: true

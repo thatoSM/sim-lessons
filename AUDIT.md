@@ -97,3 +97,21 @@ Also fixed: a timing race in the Lesson 7 CI script (`ros2 param get` ran 5 s af
 - A real Gemini call with your key: that the model really answers with function calls for your sentences (`python3 commander.py --dry-run`), and the free-tier rate limits. The default model name `gemini-2.5-flash` may change.
 - The commander against Gazebo and RViz: `rotate` (cmd_vel for angle / speed seconds, open loop, so the angle is only approximate on a real robot), `go_to` for all five places, and the `--confirm` prompt.
 - The `.env` handling in WSL (file in `lesson-10`, no stray spaces).
+
+## Lesson 11 (sim-to-real prep)
+
+Names checked: `gpiozero` 2.x signatures read from the installed package (`Motor(forward, backward, *, enable, pwm)`, `DigitalInputDevice(pin, *, pull_up)`, `when_activated`) and exercised against gpiozero's own mock pins (`MockFactory(pin_class=MockPWMPin)`); message types `nav_msgs/Odometry`, `geometry_msgs/Twist` and `tf2_ros.TransformBroadcaster`.
+
+CI job `sim2real` (real `ros:jazzy` container, CPU): 26 unit tests (physics ranges and seeding, the randomised Gymnasium env incl. `check_env`, latency and slip really slow the robot, noise affects only observations, odometry maths, watchdog, NaN/limit clamping, mock hardware with a fake clock, the GPIO layer on mock pins incl. pin file validity); the exercise starter fails and the solution passes; a 2048-step randomised training run and the before/after table with the shipped models; `robot_driver.py` in real ROS 2 against `check_driver.py` (moves, 50 Hz odom, watchdog stop, NaN ignored, speed clamp); the Lesson 5 PID follower and the Lesson 8 `rl_follower.py` with the randomised-training model both finish a small square through the driver (the RL one on the "realistic" imperfect mock robot).
+
+Honest results (see LESSON_11.md Parts 3 and 4): domain randomisation did **not** measurably improve the Lesson 8 policy on the goal-reaching task; and on one fixed "realistic" mock robot (left motor 34% weaker, 0.15 m wheel base) both RL policies orbit the first waypoint while the PID follower arrives (found by running the chain in a plain-Python emulation; not part of CI, which uses the milder profile).
+
+Parts list: prices read from retailer pages on 13 Dec 2026 (Communica, PiShop, RS, COMX), each with its link; items the lookup could not read are marked "Not checked" with a guess range. Nothing bought.
+
+### Needs PC testing (L11)
+
+- Re-run `train_dr.py` and `compare_dr.py` on your PC; your table will differ a little (random seeds).
+- `GpioHardware` on a real Raspberry Pi with an L298N, motors and LM393 slot sensors: pin wiring, PWM frequency and motor whine, `min_duty`, encoder bounce (add `bounce_time` to `DigitalInputDevice` if ticks double count), direction taken from the last command, `python3-lgpio` on a Pi 5.
+- Ubuntu Server 24.04 + `ros-jazzy-ros-base` on the Pi; the driver over Wi-Fi with your PC (same `ROS_DOMAIN_ID`); real wheel radius, separation, `ticks_per_rev` and `max_wheel_speed` in `params_pi.yaml`.
+- Whether the real car matches the `Physics` ranges (Part 5 of the lesson says how to measure), and the policy on the real floor (start with `max_linear` 0.15 and a hand on the power switch).
+- Current prices before buying anything: they move, and the "Not checked" lines are guesses.

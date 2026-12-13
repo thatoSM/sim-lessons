@@ -1,0 +1,6 @@
+# Same as Lesson 8, plus the pieces for the driver. Install CPU-only PyTorch first (see LESSON_11.md).
+stable-baselines3>=2.3
+gymnasium>=0.29
+numpy
+pyyaml
+gpiozero          # only needed for the unit tests of the GPIO layer, and on the Raspberry Pi itself
