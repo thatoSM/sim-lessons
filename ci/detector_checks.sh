@@ -15,7 +15,7 @@ echo "== Lesson 9: robot with camera"
 xmllint --noout lesson-9/robot.urdf
 check_urdf lesson-9/robot.urdf
 gz sdf -p lesson-9/robot.urdf | tee /tmp/robot9.sdf
-grep -q 'type="camera"' /tmp/robot9.sdf
+grep -q "type='camera'" /tmp/robot9.sdf
 grep -q "<gz_frame_id>camera_link</gz_frame_id>" /tmp/robot9.sdf
 grep -q "<topic>/camera/image_raw</topic>" /tmp/robot9.sdf
 ros2 launch lesson-9/camera.launch.py --show-args
