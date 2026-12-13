@@ -53,3 +53,18 @@ Things CI cannot show. Please try these on your Windows + WSL machine, and repor
 5. **Lesson 7:** `colcon build` in your own `~/ros2_ws` (symlink path, build time and RAM), running `follow.launch.py` against Gazebo, and your own benchmark numbers (CI measured 0.084 us C++ vs 0.93 us Python).
 6. **RViz and `ros2 action send_goal` commands** typed exactly as in Lesson 6 Part 4.
 
+
+# Audit of lessons 8 to 10
+
+## Lesson 8 (reinforcement learning)
+
+Names checked against the Stable-Baselines3 and Gymnasium sources and docs (`PPO`, `make_vec_env`, `PPO.load(custom_objects=...)`, `check_env`). Everything ran in the new CI job `rl` inside a real `ros:jazzy` container on CPU: 7 unit tests (including Gymnasium's `check_env`), exercise starter fails and solution passes (it trains 60 000 steps with the learner's reward), a 2048-step smoke training with save, load and compare, the shipped model finishing the square in 20 of 20 runs, and `rl_follower.py` plus `lesson-5/fake_robot.py` in real ROS until "all waypoints done".
+
+Bug found by CI: a model saved on one machine would not load on Ubuntu 24.04 (pickled numpy arrays from numpy 2 against numpy 1.26). `load_model` now replaces those pickled objects and `train.py` leaves them out when saving.
+
+### Needs PC testing (L8)
+
+- The venv install on your WSL (`python3 -m venv --system-site-packages`, CPU PyTorch wheel, download time).
+- Training time on your Ryzen 5 3600 (about 25 s on a cloud CPU for 150 000 steps).
+- `rl_follower.py` against the Gazebo robot: the policy was trained on a perfect pretend robot, so wheel slip may hurt it; the lesson says how to add noise.
+- Your own numbers in the `compare.py` table (the one in the lesson came from a cloud CPU).
