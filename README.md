@@ -10,5 +10,6 @@ Beginner-friendly lessons for robot simulation: Windows + WSL2 + ROS 2 Jazzy + G
 | [Lesson 3](lesson-3/LESSON_3.md) | Launch files and parameters |
 | [Lesson 4](lesson-4/LESSON_4.md) | A differential-drive robot in Gazebo: drive it with `cmd_vel`, read `/odom` |
 | [Lesson 5](lesson-5/LESSON_5.md) | A PID controller that follows waypoints and a line |
+| [Lesson 6](lesson-6/LESSON_6.md) | Nav2: navigate a map with a lidar-equipped robot |
 
 Scripts were written without a Windows test machine; if something fails, open an issue with the error text.
