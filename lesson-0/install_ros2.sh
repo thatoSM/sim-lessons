@@ -22,12 +22,26 @@ sudo add-apt-repository -y universe
 
 echo "[3/6] Adding the official ROS 2 apt source ..."
 if ! dpkg -s ros2-apt-source >/dev/null 2>&1; then
-  ROS_APT_SOURCE_VERSION=$(curl -s https://api.github.com/repos/ros-infrastructure/ros-apt-source/releases/latest | grep -F "tag_name" | awk -F'"' '{print $4}')
-  curl -L -o /tmp/ros2-apt-source.deb \
-    "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros2-apt-source_${ROS_APT_SOURCE_VERSION}.noble_all.deb"
+  # WHY: following the redirect of /releases/latest avoids the GitHub API, which refuses
+  # anonymous callers after 60 requests an hour (WSL users often share one IP)
+  ROS_APT_SOURCE_VERSION=$(curl -fsSL -o /dev/null -w '%{url_effective}' https://github.com/ros-infrastructure/ros-apt-source/releases/latest | awk -F/ '{print $NF}')
+  if [ -z "$ROS_APT_SOURCE_VERSION" ] || [ "$ROS_APT_SOURCE_VERSION" = "latest" ]; then
+    echo "Could not find the latest ros-apt-source version. Check your internet and run this script again." >&2
+    exit 1
+  fi
+  # -f makes curl fail on a 404 instead of saving an error page as a .deb
+  curl -fL -o /tmp/ros2-apt-source.deb \
+    "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros2-apt-source_${ROS_APT_SOURCE_VERSION}.noble_all.deb" \
+    || { echo "Download of ros2-apt-source ${ROS_APT_SOURCE_VERSION} failed. Check your internet and run this script again." >&2; exit 1; }
   sudo dpkg -i /tmp/ros2-apt-source.deb
 else
   echo "      already added."
+fi
+
+# WHY: the ROS docs warn that ros-dev-tools can fail to install if noble-updates is missing
+if ! grep -rqs 'noble-updates' /etc/apt/sources.list /etc/apt/sources.list.d/; then
+  echo "Your Ubuntu apt sources lack 'noble-updates'. See the warning in the ROS 2 Jazzy install guide (ros-dev-tools section), fix it, then run this script again." >&2
+  exit 1
 fi
 
 echo "[4/6] Installing ROS 2 Jazzy desktop, Gazebo Harmonic bridge and dev tools (big download, be patient) ..."
