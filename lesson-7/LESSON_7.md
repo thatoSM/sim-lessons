@@ -69,7 +69,7 @@ Now the comparison:
 python3 ~/sim-lessons/lesson-7/bench.py
 ```
 
-Expected: two lines like `C++:    0.09 microseconds per control step` and `Python: 0.8 microseconds per control step`. Your numbers will differ. C++ should be several times faster.
+Expected: two lines like `C++:    0.084 microseconds per control step` and `Python: 0.929 microseconds per control step` (these are what the GitHub CI machine measured). Your numbers will differ, but C++ should be about ten times faster.
 
 **Read it honestly.** One control step is under one microsecond in *both* languages. The loop runs every 50 000 microseconds (20 Hz), so both use well under 0.01% of the time. Rewriting this node in C++ changes nothing you could see on the robot. C++ would matter at 1000 Hz, or with big data (images, point clouds), or on a tiny computer: that is when you profile first and then rewrite.
 
