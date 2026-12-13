@@ -1,5 +1,6 @@
-# opencv: on Ubuntu use `sudo apt install python3-opencv` (a numpy 1.x build that matches ROS) instead of pip.
+# opencv: on Ubuntu use `sudo apt install python3-opencv` (built for numpy 1.x, like ROS) instead of pip.
+# WHY numpy<2: without it pip upgrades numpy to 2.x and the apt OpenCV breaks with "numpy.core.multiarray failed to import".
 # For a GPU later: replace onnxruntime with onnxruntime-gpu (needs CUDA 12 and cuDNN; not needed here).
 onnxruntime
 onnx
-numpy
+numpy<2
