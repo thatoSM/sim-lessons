@@ -15,5 +15,6 @@ Beginner-friendly lessons for robot simulation: Windows + WSL2 + ROS 2 Jazzy + G
 | [Lesson 8](lesson-8/LESSON_8.md) | Train a reinforcement-learning driver (Stable-Baselines3) and compare it with the PID |
 | [Lesson 9](lesson-9/LESSON_9.md) | A camera on the robot and an ONNX (YOLO) object detector node |
 | [Lesson 10](lesson-10/LESSON_10.md) | Type a command, Gemini proposes a plan, a safety allow-list decides (capstone prototype) |
+| [Lesson 11](lesson-11/LESSON_11.md) | Sim-to-real prep: domain randomisation, a ROS 2 robot driver with mock hardware, a priced parts list (ZAR) |
 
 Scripts were written without a Windows test machine; if something fails, open an issue with the error text.

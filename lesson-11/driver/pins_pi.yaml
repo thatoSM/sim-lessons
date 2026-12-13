@@ -1,0 +1,9 @@
+# BCM GPIO numbers (the GPIO numbers, not the physical pin numbers). Wiring table: LESSON_11.md Part 3.
+left_in1: 17
+left_in2: 27
+left_en: 12      # PWM-capable pin
+right_in1: 22
+right_in2: 23
+right_en: 13     # PWM-capable pin
+left_encoder: 5
+right_encoder: 6
