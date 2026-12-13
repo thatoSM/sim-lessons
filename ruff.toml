@@ -1,0 +1,7 @@
+# Same rules as ruff's defaults, written down so CI and your PC agree
+[lint]
+select = ["E4", "E7", "E9", "F"]
+
+[lint.per-file-ignores]
+# These files add a folder to sys.path before importing pid.py (see the WHY comment in each)
+"lesson-5/**" = ["E402"]
