@@ -15,8 +15,10 @@ cd "$WS"
 colcon build --event-handlers console_cohesion+
 colcon test --event-handlers console_direct+
 colcon test-result --verbose
+set +u  # ROS setup scripts use unset variables
 # shellcheck disable=SC1091
 source install/setup.bash
+set -u
 cd "$REPO"
 
 echo "== Benchmark: C++ then Python"

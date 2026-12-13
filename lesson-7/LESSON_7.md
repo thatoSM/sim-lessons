@@ -60,7 +60,7 @@ colcon test
 colcon test-result --verbose
 ```
 
-Expected: `Summary: 7 tests, 0 errors, 0 failures, 0 skipped`.
+Expected: a last line like `Summary: 8 tests, 0 errors, 0 failures, 0 skipped` (the exact number can differ; what matters is **0 errors, 0 failures**).
 
 Now the comparison:
 
