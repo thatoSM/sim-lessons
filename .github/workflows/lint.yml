@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: ShellCheck
-        run: shellcheck lesson-0/install_ros2.sh
+        run: shellcheck lesson-0/install_ros2.sh ci/*.sh
 
   psscriptanalyzer:
     runs-on: windows-latest
@@ -37,3 +37,18 @@ jobs:
           pip install ruff
           ruff check lesson-*/
           python -m compileall -q lesson-*/  # catches syntax errors; ROS is not installed here so nothing is run
+
+  # Runs the files against a real ROS 2 Jazzy install (no GPU, so nothing is simulated)
+  ros-checks:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ROS packages the lessons use
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            libxml2-utils liburdfdom-tools \
+            ros-jazzy-ros-gz-sim ros-jazzy-ros-gz-bridge ros-jazzy-robot-state-publisher
+      - name: Check lesson files
+        run: bash ci/ros_checks.sh
