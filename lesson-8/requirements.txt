@@ -1,0 +1,5 @@
+# Install CPU-only PyTorch first (small, no GPU needed):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+stable-baselines3>=2.3
+gymnasium>=0.29
+numpy
