@@ -26,7 +26,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 The second line only allows scripts in this one window. The script checks you have 30 GB free on C:, checks you are an administrator, then runs `wsl --install -d Ubuntu-24.04`.
 
-Expected output ends with: `Done. If Windows asks you to restart, RESTART NOW.`
+Expected output: `[1/3]`, `[2/3]`, `[3/3]`, then `Done. If Windows asks you to restart, RESTART NOW.` followed by two reminder lines (open Ubuntu 24.04 after the restart; next is Part 3). If Ubuntu 24.04 is already installed it says so and does nothing.
 
 **Restart your PC if asked.** You can re-run `setup.ps1` any time; it skips what is done.
 
