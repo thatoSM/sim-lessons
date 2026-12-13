@@ -7,5 +7,6 @@ Beginner-friendly lessons for robot simulation: Windows + WSL2 + ROS 2 Jazzy + G
 | [Lesson 0](lesson-0/LESSON_0.md) | Install WSL (Ubuntu 24.04), ROS 2 Jazzy and Gazebo, and check they work |
 | [Lesson 1](lesson-1/LESSON_1.md) | Write a talker and listener in Python (nodes and topics) |
 | [Lesson 2](lesson-2/LESSON_2.md) | Drive a turtle with your own node (Twist and Pose) |
+| [Lesson 3](lesson-3/LESSON_3.md) | Launch files and parameters |
 
 Scripts were written without a Windows test machine; if something fails, open an issue with the error text.

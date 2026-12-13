@@ -1,0 +1,5 @@
+# Settings for the node named "driver". Edit the numbers and relaunch.
+driver:
+  ros__parameters:
+    speed: 2.0
+    margin: 2.0
