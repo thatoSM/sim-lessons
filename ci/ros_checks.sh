@@ -25,9 +25,9 @@ echo "== Launch files load and list their arguments"
 ros2 launch lesson-4/sim.launch.py --show-args
 
 echo "== Lesson 4 and 5 nodes start under real ROS (stopped after 5 s with Ctrl+C)"
-timeout -s INT 5 python3 lesson-4/read_odom.py
-timeout -s INT 5 python3 lesson-4/exercise/square.py
-timeout -s INT 5 python3 lesson-4/solution_try_first_before_opening/square.py
+timeout --preserve-status -s INT 5 python3 lesson-4/read_odom.py
+timeout --preserve-status -s INT 5 python3 lesson-4/exercise/square.py
+timeout --preserve-status -s INT 5 python3 lesson-4/solution_try_first_before_opening/square.py
 ros2 launch lesson-5/follow.launch.py --show-args
 
 echo "== Lesson 5: follower + fake robot drive a small square in real ROS (no Gazebo)"
