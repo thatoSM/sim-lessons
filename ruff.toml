@@ -6,3 +6,4 @@ select = ["E4", "E7", "E9", "F"]
 # These files add a folder to sys.path before importing pid.py (see the WHY comment in each)
 "lesson-5/**" = ["E402"]
 "lesson-6/**" = ["E402"]
+"lesson-7/**" = ["E402"]

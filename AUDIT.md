@@ -24,3 +24,32 @@ Checked every command, file path, script name, topic, message type and expected 
 - Gazebo and turtlesim windows through WSLg, and Gazebo with the GTX 1660 SUPER.
 - All Python scripts and launch files against a real ROS 2 Jazzy: runtime behaviour such as the turtle escaping the wall margin, `ros2 launch demo.launch.py` from a plain file path, and `-p speed:=3.0` reaching the node in the exercise.
 - Exact log timestamps and `ros2 topic echo` formatting shown in "Expected" blocks.
+
+# Audit of lessons 4 to 7
+
+Names were checked against the official sources, not memory: `ros_gz` (jazzy branch: `ros_gz_sim create` arguments, `parameter_bridge` syntax and message table), `gz-sim` 8 (the `DiffDrive` system and its settings, the `diff_drive.sdf` example), `navigation2` (jazzy: `bringup_launch.py` arguments, stock `nav2_params.yaml`, `rviz_launch.py`, `nav2_simple_commander.BasicNavigator`). Everything was then run in CI inside a real `ros:jazzy` container, **without a GPU, Gazebo window or physics simulation**.
+
+## What CI proves (and where)
+
+- **Lesson 4:** `check_urdf` accepts `robot.urdf`; `gz sdf -k` accepts `world.sdf`; `gz sdf -p` converts the URDF and keeps the `DiffDrive` plugin, wheel joints and caster friction (read in the CI log); `create`, `parameter_bridge` and `robot_state_publisher` exist; `sim.launch.py` loads; `read_odom.py` and both `square.py` files start under real rclpy.
+- **Lesson 5:** `pid.py` and `controller.py` unit tests (9, no ROS); the exercise solution passes `check_exercise.py`, the starter does not; `follow_waypoints.py` plus `fake_robot.py` run under real ROS 2 and the follower logs "all waypoints done".
+- **Lesson 6:** `world.sdf` and the map are regenerated from `make_world.py` and compared; `gz sdf` accepts the world and the URDF with `gpu_lidar` and `gz_frame_id`; `nav.launch.py` loads. The **whole Nav2 stack** (map server, AMCL, planner, MPPI controller, collision monitor, behavior tree) runs against `fake_world.py`, `nav_goal.py` reaches (3, 2), and the exercise solution patrols three spots and returns home.
+- **Lesson 7:** real `colcon build` and `colcon test` (7 gtest cases), both benchmarks, the C++ node against `fake_robot.py`, and the exercise starter and solution both compile (the solution is checked with `ros2 param get /follower max_turn`).
+
+## Bugs found by those checks and fixed before merge
+
+- CI-only: ROS setup scripts fail under `set -u` (fixed in `ci/*.sh`).
+- Lesson 6: `BasicNavigator.waitUntilNav2Active()` re-sends a default initial pose of (0, 0) until AMCL answers. That moved the robot's position on the map and made the patrol fail. `nav_goal.py` now has `wait_for_nav2()` which avoids it.
+- Lesson 5: the first line-following gains looped the robot in a circle in the offline test; retuned (`kp=1.0, kd=3.0`).
+
+## Needs PC testing
+
+Things CI cannot show. Please try these on your Windows + WSL machine, and report the first error text:
+
+1. **Gazebo window under WSLg with the GTX 1660 SUPER** for Lessons 4 and 6: the 3D scene appears, no black window, reasonable speed.
+2. **Lesson 4:** the robot really drives in a circle with the `ros2 topic pub` command; wheels turn the right way; `/odom` values roughly match what you see; the caster really slides (friction 0.001); `ros2 run tf2_tools view_frames` shows `odom -> base_footprint -> base_link`; keeping the last `cmd_vel` until you send a stop (DiffDrive behaviour described in the lesson).
+3. **Lesson 5:** the follower in Gazebo (gains were tuned on a perfect pretend robot, wheel slip may need `kp`/`kd` changes); `ros2 launch follow.launch.py` timing (15 s delay may need to be longer on your PC).
+4. **Lesson 6, most likely to need tweaks:** the Gazebo `gpu_lidar` with the `ogre2` render engine in WSL (fallbacks are in the lesson); `/scan` arriving and frame `lidar_link`; AMCL settling at the spawn pose (-3, -2); RViz opening and showing the map, particles and path; goals in RViz; `nav_goal.py` and the patrol on the Gazebo robot (Nav2 stock limits, 0.5 m/s, are used); CPU load of Gazebo + Nav2 + RViz together.
+5. **Lesson 7:** `colcon build` in your own `~/ros2_ws` (symlink path, build time and RAM), running `follow.launch.py` against Gazebo, and your own benchmark numbers (CI measured 0.084 us C++ vs 0.93 us Python).
+6. **RViz and `ros2 action send_goal` commands** typed exactly as in Lesson 6 Part 4.
+
