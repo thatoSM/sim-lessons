@@ -31,7 +31,9 @@ def main():
     model.learn(total_timesteps=args.steps)
     print(f'trained {args.steps} steps in {time.time() - start:.0f} s')
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
-    model.save(args.out)
+    # WHY exclude: these are pickled numpy arrays that only matter for resuming training, and they
+    # stop the file loading on a machine with a different numpy
+    model.save(args.out, exclude=['_last_obs', '_last_episode_starts'])
     print(f'saved {args.out}.zip')
 
 

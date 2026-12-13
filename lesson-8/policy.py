@@ -48,4 +48,5 @@ def load_model(path):
     spaces = GoToGoalEnv()
     return PPO.load(path, device='cpu', custom_objects={
         'observation_space': spaces.observation_space, 'action_space': spaces.action_space,
-        'lr_schedule': lambda _: 0.0, 'clip_range': lambda _: 0.0})
+        'lr_schedule': lambda _: 0.0, 'clip_range': lambda _: 0.0,
+        '_last_obs': None, '_last_episode_starts': None})
