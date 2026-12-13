@@ -42,6 +42,8 @@ jobs:
           cd lesson-5
           python -m unittest discover tests
           python check_exercise.py solution_try_first_before_opening/line_follower.py
+      - name: Lesson 6 world and map are in sync
+        run: python lesson-6/make_world.py --check
 
   # Runs the files against a real ROS 2 Jazzy install (no GPU, so nothing is simulated)
   ros-checks:
@@ -54,6 +56,7 @@ jobs:
           apt-get update
           apt-get install -y --no-install-recommends \
             libxml2-utils liburdfdom-tools \
-            ros-jazzy-ros-gz-sim ros-jazzy-ros-gz-bridge ros-jazzy-robot-state-publisher
+            ros-jazzy-ros-gz-sim ros-jazzy-ros-gz-bridge ros-jazzy-robot-state-publisher \
+            ros-jazzy-nav2-bringup ros-jazzy-nav2-simple-commander
       - name: Check lesson files
         run: bash ci/ros_checks.sh
