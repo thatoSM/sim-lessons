@@ -78,8 +78,8 @@ Expected: a table like this (numbers differ a little on your PC):
 Both drive the same 4 m square from 20 random start poses. How to read it:
 
 - **finished**: how many runs visited all four corners within 90 s.
-- **time**: seconds for the whole square. RL is faster here because it learned to keep more speed in the turns.
-- **path**: 8.00 m is perfect. PID cuts corners slightly less; RL takes a bit wider turns.
+- **time**: seconds for the whole square. RL is a little faster here (it was rewarded for every second saved).
+- **path**: 8.00 m is perfect. RL drives a bit further than the ideal square; the PID is closer to it.
 - **jerk**: average change of turn rate per step. Lower is smoother. PID is smoother: its rule is a smooth formula, the network is not.
 
 The honest summary: RL found a slightly faster driver without us writing any control rule, but the PID is smoother, needs no training, and you can explain it in one sentence. RL becomes interesting when there is **no** easy formula (obstacles, other robots, tricky dynamics).
