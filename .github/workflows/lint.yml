@@ -60,3 +60,18 @@ jobs:
             ros-jazzy-nav2-bringup ros-jazzy-nav2-simple-commander
       - name: Check lesson files
         run: bash ci/ros_checks.sh
+
+  # Lesson 7: a real colcon build of the C++ package, its unit tests, a benchmark, and the exercise files
+  cpp-build:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            build-essential cmake ros-dev-tools \
+            ros-jazzy-ament-cmake-gtest ros-jazzy-geometry-msgs ros-jazzy-nav-msgs
+      - name: colcon build, test, benchmark, run
+        run: bash ci/cpp_build.sh
