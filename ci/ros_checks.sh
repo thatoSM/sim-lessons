@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Checks that run inside a real ROS 2 Jazzy container (no GPU, no window, no simulation).
 # They prove the files parse and that every package/executable name we use really exists.
-set -euo pipefail
 # shellcheck disable=SC1091
-source /opt/ros/jazzy/setup.bash
+source /opt/ros/jazzy/setup.bash  # WHY before `set -u`: ROS setup scripts use unset variables
+set -euo pipefail
 
 echo "== XML is well formed"
 xmllint --noout lesson-4/robot.urdf lesson-4/world.sdf
