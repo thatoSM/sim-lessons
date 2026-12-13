@@ -13,5 +13,6 @@ Beginner-friendly lessons for robot simulation: Windows + WSL2 + ROS 2 Jazzy + G
 | [Lesson 6](lesson-6/LESSON_6.md) | Nav2: navigate a map with a lidar-equipped robot |
 | [Lesson 7](lesson-7/LESSON_7.md) | Rewrite the follower in C++ (colcon, rclcpp) and compare |
 | [Lesson 8](lesson-8/LESSON_8.md) | Train a reinforcement-learning driver (Stable-Baselines3) and compare it with the PID |
+| [Lesson 9](lesson-9/LESSON_9.md) | A camera on the robot and an ONNX (YOLO) object detector node |
 
 Scripts were written without a Windows test machine; if something fails, open an issue with the error text.

@@ -88,3 +88,18 @@ jobs:
           apt-get install -y --no-install-recommends python3-pip python3-venv
       - name: Lesson 8 checks
         run: bash ci/rl_checks.sh
+
+  # Lesson 9: ONNX detector node on a pretend camera, in real ROS 2
+  detector:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            python3-pip python3-venv python3-opencv libxml2-utils liburdfdom-tools \
+            ros-jazzy-vision-msgs ros-jazzy-ros-gz-sim ros-jazzy-ros-gz-bridge ros-jazzy-robot-state-publisher
+      - name: Lesson 9 checks
+        run: bash ci/detector_checks.sh

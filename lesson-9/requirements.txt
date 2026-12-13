@@ -1,0 +1,5 @@
+# opencv: on Ubuntu use `sudo apt install python3-opencv` (a numpy 1.x build that matches ROS) instead of pip.
+# For a GPU later: replace onnxruntime with onnxruntime-gpu (needs CUDA 12 and cuDNN; not needed here).
+onnxruntime
+onnx
+numpy

@@ -68,3 +68,18 @@ Bug found by CI: a model saved on one machine would not load on Ubuntu 24.04 (pi
 - Training time on your Ryzen 5 3600 (about 25 s on a cloud CPU for 150 000 steps).
 - `rl_follower.py` against the Gazebo robot: the policy was trained on a perfect pretend robot, so wheel slip may hurt it; the lesson says how to add noise.
 - Your own numbers in the `compare.py` table (the one in the lesson came from a cloud CPU).
+
+## Lesson 9 (camera and ONNX detector)
+
+Names checked against the `ros_gz` jazzy README (bridge syntax `sensor_msgs/msg/Image[gz.msgs.Image`) and the `vision_msgs` ros2 branch source (`Detection2D`, `BoundingBox2D.center.position`, `ObjectHypothesisWithPose.hypothesis.class_id/score`). The Ultralytics docs say the end-to-end export (YOLO26) has rows of `[x1, y1, x2, y2, confidence, class_id]`; the decoder picks the layout from the output shape, so the row count (300 or 1000) does not matter.
+
+CI job `detector` (real `ros:jazzy` container, CPU, no downloads): `check_urdf` and `gz sdf -p` accept the camera robot (camera sensor, topic and frame id present in the converted SDF); the launch file loads; 9 unit tests (letterbox maths, both output layouts, NMS, box mapping back to picture pixels, onnxruntime on a generated dummy ONNX model, names files); exercise starter fails and solution passes; `try_image.py`; `detector_node.py` + `fake_camera.py` in real ROS publish `Detection2DArray` and an annotated image (`check_detections.py`); swapping model path and names file is only a parameter change.
+
+### Needs PC testing (L9)
+
+- The Gazebo `camera` sensor under WSLg (same `ogre2` question as the Lesson 6 lidar), `/camera/image_raw` at 10 Hz, the field of view and mounting height.
+- `export_yolo.py` with the real `ultralytics` package and a real `yolo26n` download, and that the output really is the end-to-end layout (`try_image.py` prints boxes, so a wrong layout shows up at once).
+- Real detections on a street photo, and the frame rate on your Ryzen 5 3600.
+- `use_gpu:=true` with `onnxruntime-gpu` under WSL (CUDA 12 + cuDNN). Not needed for the lesson.
+- Your own `best.onnx` from road-scene-detector with `road_scene.names` (order must match `roadscene/classes.py`).
+- `rqt_image_view` showing `/detections/image`.
