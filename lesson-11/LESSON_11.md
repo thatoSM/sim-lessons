@@ -45,12 +45,19 @@ Expected: `Ran 26 tests ... OK`, a training log ending in `saved .../models/ppo_
 | L8 policy (perfect robot only) | 100% in 6.1 s | 98% in 9.1 s | 61% in 10.9 s |
 | L11 policy (randomised robots) | 100% in 6.1 s | 98% in 9.1 s | 62% in 10.6 s |
 
-Each cell: the share of episodes that reached the goal within 20 s, and the average time of those that did. 40 random test robots times 8 episodes, drawn with a seed the training never uses.
+Each cell: the share of episodes that reached the goal within 20 s, and the average time of those that did. 40 random test robots times 8 episodes, drawn with a seed the training never uses. Below it `compare_dr.py` prints a second table for Lesson 5's task (follow four waypoints round a 1 m square) on 30 realistic robots, adding the PID follower:
+
+| controller | finished the square | average time |
+|---|---|---|
+| PID (Lesson 5) | 100% | 18.3 s |
+| L8 policy (perfect robot only) | 100% | 14.9 s |
+| L11 policy (randomised robots) | 100% | 15.9 s |
 
 **What this table says (and does not):**
 
 - Imperfect robots are **much** harder than the perfect one: 100% falls to 98% and then 61%, and trips take longer. The reality gap is real.
 - Randomised training gave **no meaningful gain here**: 98 versus 98, 62 versus 61 (the difference is within the noise of 320 episodes). The Lesson 8 policy was already robust, because "reach this point within 20 s" is an easy task: arriving counts the moment it touches the goal circle, and the failures I looked at were physical limits (a robot whose turn is scrubbed to a fraction cannot turn fast enough, and this policy never reverses), which no steering policy can fix.
+- Both policies beat the PID on time on the square, and all three finish every time. The randomised policy is a little slower than the Lesson 8 one (it learned to be careful), which is the usual price of robustness.
 - Domain randomisation pays off on **harder tasks**: stopping precisely, following a path, balancing, anything where the delay or a weak motor changes what the right action is. When you move on to those, this is the tool. The right habit: build the randomised environment, measure, and let the table decide, not the theory.
 - The best fix for a failing real robot is usually in the hardware: even motors, a caster with low friction, a lighter battery.
 
@@ -73,7 +80,9 @@ python3 ~/sim-lessons/lesson-5/follow_waypoints.py --ros-args --params-file ~/si
 python3 ~/sim-lessons/lesson-8/rl_follower.py --ros-args -p model:=$HOME/sim-lessons/lesson-11/models/ppo_dr.zip   # or the RL policy
 ```
 
-Expected: `reached waypoint 1 of 4 ...` and `all waypoints done, stopping`. Try an imperfect robot: `python3 robot_driver.py --ros-args -p mock_profile:=realistic` (or `harsh`), and watch the same follower struggle or cope.
+Expected: `reached waypoint 1 of 4 ...` and `all waypoints done, stopping`. Try an imperfect robot: `python3 robot_driver.py --ros-args -p mock_profile:=mild` (half-strength imperfections), `realistic` or `harsh`, and watch the same follower struggle or cope.
+
+**A failure worth understanding.** With `mock_profile:=realistic` (a fixed random robot whose left motor is 34% weaker than its right one, with a 0.15 m wheel base like the real car) the RL followers **circle round the first waypoint forever** while the PID follower still arrives. The policy keeps commanding its maximum turn, but this robot can only turn at about half that rate at its speed, so its turning circle (about 0.3 m) is larger than the 0.1 m arrival tolerance and it orbits the point. The PID slows down as it gets close, which shrinks the circle. Fixes: slow down near the goal (the reward in Lesson 8 could pay for low speed near the goal), a per-wheel speed control loop in the driver (a PID per wheel from the encoder ticks: Lesson 5 again), or a bigger tolerance. Randomisation alone did not fix it, because the training task never needed the policy to slow down.
 
 Safety built into `robot_driver.py`, each one tested:
 
@@ -97,7 +106,7 @@ Read `PARTS_LIST.md`: a priced list in rand (with date and source for every pric
 
 If you build it, before trusting any policy, measure and write the numbers into `params_pi.yaml` and into the `Physics` ranges in `physics.py`:
 
-1. **Wheel diameter and wheel separation**: a ruler. Put in metres.
+1. **Wheel diameter and wheel separation**: a ruler. Put in metres. The training physics assumes the Lesson 4 robot's 0.34 m between the wheels; your car is probably 0.12 to 0.16 m. Turning is much more sensitive to unequal motors on a narrow car, so set `wheel_separation` in `Physics` (`physics.py`) and retrain.
 2. **Max wheel speed** (`max_wheel_speed`): lift the robot, full power for 10 s, count encoder ticks, divide.
 3. **Motor mismatch**: send the same command to both, lift it, compare the tick counts. That is your `gain_left` / `gain_right` range.
 4. **Delay**: send a command, record the time until `/odom` shows motion (`ros2 topic echo /odom` with a timestamp). Divide by 0.05 s for `latency_steps`.

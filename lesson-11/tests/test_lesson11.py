@@ -104,6 +104,24 @@ class TestEnv(unittest.TestCase):
         self.assertGreater(len(robots), 5)
 
 
+class TestSimRobot(unittest.TestCase):
+    def test_matches_the_training_environment(self):
+        # Same robot, same commands: SimRobot and RealisticGoToEnv must agree, or the comparison is unfair
+        physics = ph.Physics(traction=0.8, turn_scrub=0.7, mass_scale=1.5, gain_left=0.8, gain_right=1.1, latency_steps=3)
+        env = env_dr.RealisticGoToEnv(physics=physics)
+        env.reset(seed=3)
+        sim = ph.SimRobot(physics, env.x, env.y, env.yaw)
+        rng = np.random.default_rng(0)
+        for _ in range(60):
+            action = rng.uniform(-1, 1, size=2)
+            env.step(action)
+            v, w = env_dr.scale_action(action)
+            sim.step(v, w, env_dr.DT)
+        self.assertAlmostEqual(sim.x, env.x, places=6)
+        self.assertAlmostEqual(sim.y, env.y, places=6)
+        self.assertAlmostEqual(sim.yaw, env.yaw, places=6)
+
+
 class TestDriveMaths(unittest.TestCase):
     def test_twist_to_wheels_and_back(self):
         left, right = dd.twist_to_wheels(0.2, 1.0, 0.15)

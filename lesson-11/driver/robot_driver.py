@@ -32,7 +32,7 @@ class RobotDriver(Node):
     def __init__(self):
         super().__init__('robot_driver')
         self.declare_parameter('backend', 'mock')            # mock | gpio
-        self.declare_parameter('mock_profile', 'nominal')    # nominal | realistic | harsh (mock only)
+        self.declare_parameter('mock_profile', 'nominal')    # nominal | mild | realistic | harsh (mock only)
         self.declare_parameter('wheel_radius', 0.0325)       # metres: a 65 mm TT-motor wheel
         self.declare_parameter('wheel_separation', 0.15)     # metres between the wheels
         self.declare_parameter('ticks_per_rev', 20)          # slots in the encoder disc
@@ -67,7 +67,7 @@ class RobotDriver(Node):
             profile = {'nominal': NOMINAL}.get(get('mock_profile'))
             if profile is None:
                 import numpy as np
-                strength = {'realistic': 1.0, 'harsh': 2.0}[get('mock_profile')]
+                strength = {'mild': 0.5, 'realistic': 1.0, 'harsh': 2.0}[get('mock_profile')]
                 profile = sample_physics(np.random.default_rng(0), strength)
                 self.get_logger().info(f'mock robot: {profile}')
             return MockHardware(radius, tpr, profile, clock=lambda: self.get_clock().now().nanoseconds * 1e-9)

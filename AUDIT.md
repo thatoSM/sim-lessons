@@ -104,7 +104,7 @@ Names checked: `gpiozero` 2.x signatures read from the installed package (`Motor
 
 CI job `sim2real` (real `ros:jazzy` container, CPU): 26 unit tests (physics ranges and seeding, the randomised Gymnasium env incl. `check_env`, latency and slip really slow the robot, noise affects only observations, odometry maths, watchdog, NaN/limit clamping, mock hardware with a fake clock, the GPIO layer on mock pins incl. pin file validity); the exercise starter fails and the solution passes; a 2048-step randomised training run and the before/after table with the shipped models; `robot_driver.py` in real ROS 2 against `check_driver.py` (moves, 50 Hz odom, watchdog stop, NaN ignored, speed clamp); the Lesson 5 PID follower and the Lesson 8 `rl_follower.py` with the randomised-training model both finish a small square through the driver (the RL one on the "realistic" imperfect mock robot).
 
-Honest result: domain randomisation did **not** measurably improve the Lesson 8 policy on the goal-reaching task (see LESSON_11.md Part 3). The lesson says so.
+Honest results (see LESSON_11.md Parts 3 and 4): domain randomisation did **not** measurably improve the Lesson 8 policy on the goal-reaching task; and on one fixed "realistic" mock robot (left motor 34% weaker, 0.15 m wheel base) both RL policies orbit the first waypoint while the PID follower arrives (found by running the chain in a plain-Python emulation; not part of CI, which uses the milder profile).
 
 Parts list: prices read from retailer pages on 13 Dec 2026 (Communica, PiShop, RS, COMX), each with its link; items the lookup could not read are marked "Not checked" with a guess range. Nothing bought.
 

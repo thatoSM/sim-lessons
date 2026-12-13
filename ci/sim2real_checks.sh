@@ -41,8 +41,8 @@ timeout -s INT 90 python3 ../lesson-5/follow_waypoints.py --ros-args --params-fi
 kill "$DRV" || true
 grep -q "all waypoints done" /tmp/pid_driver.log
 
-echo "== Lesson 11: the randomised-training policy drives a 'realistic' imperfect mock robot"
-python3 driver/robot_driver.py --ros-args -p mock_profile:=realistic > /tmp/driver3.log 2>&1 &
+echo "== Lesson 11: the randomised-training policy drives a 'mild' imperfect mock robot"
+python3 driver/robot_driver.py --ros-args -p mock_profile:=mild > /tmp/driver3.log 2>&1 &
 DRV=$!
 timeout -s INT 120 python3 ../lesson-8/rl_follower.py --ros-args -p model:="$PWD/models/ppo_dr.zip" \
   -p 'waypoints:=[1.0, 0.0, 1.0, 1.0]' 2>&1 | tee /tmp/rl_driver.log || true

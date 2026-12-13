@@ -5,6 +5,7 @@ exactly. A real car has friction, weight, weak or uneven motors, a noisy sensor 
 `Physics` holds those imperfections; `sample_physics` draws a random robot.
 """
 import math
+from collections import deque
 from dataclasses import dataclass
 
 WHEEL_SEPARATION = 0.34  # metres, as in the Lesson 4 robot
@@ -20,6 +21,7 @@ class Physics:
     pos_noise: float = 0.0     # metres: standard deviation of the position the policy SEES
     yaw_noise: float = 0.0     # radians: same for the heading
     latency_steps: int = 0     # how many 0.05 s steps pass before a command takes effect
+    wheel_separation: float = WHEEL_SEPARATION  # metres between the wheels: set it to YOUR robot's (Lesson 11 Part 5)
 
     @property
     def lag_time(self):
@@ -52,18 +54,43 @@ def sample_physics(rng, strength=1.0):
 
 def wheel_targets(v, w, physics):
     """Wanted body speed (v, w) -> what each wheel will really try to do, after motor gain."""
-    left = (v - w * WHEEL_SEPARATION / 2.0) * physics.gain_left
-    right = (v + w * WHEEL_SEPARATION / 2.0) * physics.gain_right
+    half = physics.wheel_separation / 2.0
+    left = (v - w * half) * physics.gain_left
+    right = (v + w * half) * physics.gain_right
     return left, right
 
 
 def body_speed(left, right, physics):
     """Wheel speeds -> actual body speed, after slip and scrub."""
     v = (left + right) / 2.0 * physics.traction
-    w = (right - left) / WHEEL_SEPARATION * physics.turn_scrub
+    w = (right - left) / physics.wheel_separation * physics.turn_scrub
     return v, w
 
 
 def lag_alpha(dt, lag_time):
     """How much of the gap to the target the wheel closes in one step (1.0 = all of it)."""
     return 1.0 if lag_time <= 0.0 else 1.0 - math.exp(-dt / lag_time)
+
+
+class SimRobot:
+    """One imperfect robot you can drive with step(v, w, dt). Same maths as RealisticGoToEnv.step, for rollouts
+    that are not Gymnasium episodes (compare_dr.py uses it to follow waypoints)."""
+
+    def __init__(self, physics=NOMINAL, x=0.0, y=0.0, yaw=0.0):
+        self.physics = physics
+        self.x, self.y, self.yaw = x, y, yaw
+        self.left = self.right = 0.0
+        self.pending = deque([(0.0, 0.0)] * physics.latency_steps)
+
+    def step(self, v, w, dt):
+        p = self.physics
+        self.pending.append((v, w))
+        v_applied, w_applied = self.pending.popleft()
+        target_left, target_right = wheel_targets(v_applied, w_applied, p)
+        a = lag_alpha(dt, p.lag_time)
+        self.left += a * (target_left - self.left)
+        self.right += a * (target_right - self.right)
+        v_real, w_real = body_speed(self.left, self.right, p)
+        self.x += v_real * math.cos(self.yaw) * dt
+        self.y += v_real * math.sin(self.yaw) * dt
+        self.yaw = math.atan2(math.sin(self.yaw + w_real * dt), math.cos(self.yaw + w_real * dt))
