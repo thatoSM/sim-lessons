@@ -16,10 +16,10 @@ Time: about 1 hour, mostly downloads. Cost: free.
 
 1. Check virtualization is on: press `Ctrl+Shift+Esc` > **Performance** tab > **CPU**. It should say **Virtualization: Enabled**. If Disabled, see Problem 1.
 2. Open the Start menu, type `PowerShell`, right-click **Windows PowerShell**, choose **Run as administrator**, click Yes.
-3. Go to the lesson folder. Download this repo's ZIP from GitHub (green **Code** button > **Download ZIP**), unzip it, then in PowerShell (change the path to where you unzipped):
+3. Go to the lesson folder. Download this repo's ZIP from GitHub (green **Code** button > **Download ZIP**), unzip it, then in PowerShell (replace `<your sim-lessons folder>` with the folder where you unzipped or cloned this repo, for example `C:\Users\you\projects\sim-lessons`):
 
 ```powershell
-cd $HOME\Downloads\sim-lessons-main\lesson-0
+cd <your sim-lessons folder>\lesson-0
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\setup.ps1
 ```
@@ -101,6 +101,7 @@ If all three work, Lesson 0 is done.
 5. **Not enough disk space.** `setup.ps1` stops below 30 GB. WSL lives on C: by default.
 6. **`ros2: command not found`.** Open a new Ubuntu window, or run `source /opt/ros/jazzy/setup.bash`.
 7. **Download errors in the install script.** Just run it again.
+8. **`setup.ps1` stops at `[3/3]`.** Install Ubuntu by hand. Open Start, type `PowerShell`, right-click **Windows PowerShell**, choose **Run as administrator**, then run `wsl --install -d Ubuntu-24.04`. If Windows asks you to reboot, do it. Then open PowerShell as administrator again and re-run `.\setup.ps1` (it skips what is done).
 
 ## Quiz
 
