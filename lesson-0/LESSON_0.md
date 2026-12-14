@@ -43,10 +43,10 @@ You are now in Linux. The prompt looks like `thato@PC:~$`.
 Copy the script into Ubuntu. In the Ubuntu window:
 
 ```bash
-cp /mnt/c/Users/$USER/Downloads/sim-lessons-main/lesson-0/install_ros2.sh ~/
+cp /mnt/c/Users/<your Windows name>/<your sim-lessons folder>/lesson-0/install_ros2.sh ~/
 ```
 
-If that says "No such file", your Windows username differs from your Ubuntu one. Run `ls /mnt/c/Users` to see your Windows name and use it instead of `$USER`.
+If that says "No such file", check both placeholders. Run `ls /mnt/c/Users` to see your Windows name (it can differ from your Ubuntu one), then `ls /mnt/c/Users/<your Windows name>` to find your sim-lessons folder. Example: `/mnt/c/Users/thato/projects/sim-lessons/lesson-0/install_ros2.sh`.
 
 Then run it:
 

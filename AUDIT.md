@@ -20,7 +20,7 @@ Checked every command, file path, script name, topic, message type and expected 
 
 - `setup.ps1` on real Windows 10/11 (the `wsl --list --quiet` check, the admin check, `wsl --install` behaviour, whether a restart is requested before or after Ubuntu first starts).
 - `install_ros2.sh` on a fresh Ubuntu 24.04 in WSL: the apt source download, the long install, `rosdep init`.
-- The `cp /mnt/c/Users/$USER/Downloads/...` step in Part 4: depends on the Windows user name and where the ZIP was unzipped.
+- The `cp /mnt/c/Users/<your Windows name>/<your sim-lessons folder>/...` step in Part 4: depends on the Windows user name and where the repo was cloned or unzipped.
 - Gazebo and turtlesim windows through WSLg, and Gazebo with the GTX 1660 SUPER.
 - All Python scripts and launch files against a real ROS 2 Jazzy: runtime behaviour such as the turtle escaping the wall margin, `ros2 launch demo.launch.py` from a plain file path, and `-p speed:=3.0` reaching the node in the exercise.
 - Exact log timestamps and `ros2 topic echo` formatting shown in "Expected" blocks.
