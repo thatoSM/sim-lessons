@@ -25,6 +25,18 @@ jobs:
           $r | Format-Table -AutoSize
           if ($r) { exit 1 }
 
+  # Lesson 0: the WSL check must survive wsl.exe writing to stderr (the real-PC crash on Windows PowerShell 5.1)
+  wsl-check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Windows PowerShell 5.1
+        shell: powershell
+        run: ./ci/wsl_check_test.ps1
+      - name: PowerShell 7
+        shell: pwsh
+        run: ./ci/wsl_check_test.ps1
+
   python:
     runs-on: ubuntu-latest
     steps:
