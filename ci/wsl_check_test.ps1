@@ -29,3 +29,5 @@ $installed = 'stale'
 Invoke-Expression $try.Extent.Text
 if ($installed -contains $Distro) { throw 'Check wrongly says the distro is installed' }
 Write-Host 'OK: not-installed case falls through to wsl --install'
+# the fake wsl.exe left $LASTEXITCODE = 1, which the CI shell would report as a failure
+exit 0
