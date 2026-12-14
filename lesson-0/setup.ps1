@@ -31,7 +31,20 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
 # --- Step 3: install WSL + Ubuntu ---
 Write-Host "[3/3] Installing WSL with $Distro ..."
 # --list --quiet prints UTF-16, so strip null characters before comparing
-$installed = (wsl.exe --list --quiet 2>$null) -replace "`0", ''
+# WHY: when WSL is not installed yet, wsl.exe writes an error to stderr. On
+# Windows PowerShell 5.1 with ErrorActionPreference = Stop that error ends the
+# script before the install runs, so the check is allowed to fail quietly here.
+$installed = @()
+try {
+    $ErrorActionPreference = 'Continue'
+    $installed = (wsl.exe --list --quiet 2>$null) -replace "`0", ''
+}
+catch {
+    $installed = @()
+}
+finally {
+    $ErrorActionPreference = 'Stop'
+}
 if ($installed -contains $Distro) {
     Write-Host "      $Distro is already installed. Nothing to do."
 }

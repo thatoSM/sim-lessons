@@ -19,7 +19,7 @@ Time: about 1 hour, mostly downloads. Cost: free.
 3. Go to the lesson folder. Download this repo's ZIP from GitHub (green **Code** button > **Download ZIP**), unzip it, then in PowerShell (change the path to where you unzipped):
 
 ```powershell
-cd $HOME\Downloads\sim-lessons-main\lesson-0
+cd <the folder where you cloned sim-lessons>\lesson-0
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\setup.ps1
 ```
@@ -101,6 +101,7 @@ If all three work, Lesson 0 is done.
 5. **Not enough disk space.** `setup.ps1` stops below 30 GB. WSL lives on C: by default.
 6. **`ros2: command not found`.** Open a new Ubuntu window, or run `source /opt/ros/jazzy/setup.bash`.
 7. **Download errors in the install script.** Just run it again.
+8. **`setup.ps1` stops at [3/3] with "The Windows Subsystem for Linux is not installed".** This was a bug in older copies of the script. Run `git pull`, or install by hand in the same administrator window with `wsl --install -d Ubuntu-24.04`.
 
 ## Quiz
 
