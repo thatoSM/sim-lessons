@@ -13,6 +13,18 @@ jobs:
       - name: ShellCheck
         run: shellcheck lesson-0/install_ros2.sh ci/*.sh
 
+  # Linux-side files must stay LF. The Windows run is the real test: its git adds CRLF unless .gitattributes stops it.
+  line-endings:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: No CRLF in .sh/.py/CMakeLists.txt/package.xml
+        shell: bash
+        run: bash ci/check_line_endings.sh
+
   psscriptanalyzer:
     runs-on: windows-latest
     steps:
