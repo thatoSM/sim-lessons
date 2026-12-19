@@ -3,8 +3,9 @@ import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration, PythonExpression
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 
@@ -18,8 +19,10 @@ def generate_launch_description():
     gz_sim = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(
             get_package_share_directory('ros_gz_sim'), 'launch', 'gz_sim.launch.py')),
-        # -r = start running (not paused)
-        launch_arguments={'gz_args': '-r ' + os.path.join(HERE, 'world.sdf')}.items(),
+        # -r = start running (not paused). -s = server only: no window, for scoring runs (Lesson 12)
+        launch_arguments={'gz_args': [
+            PythonExpression(["'-r -s ' if '", LaunchConfiguration('headless'), "' == 'true' else '-r '"]),
+            os.path.join(HERE, 'world.sdf')]}.items(),
     )
 
     # Publishes the fixed frames (base_footprint -> base_link ...) from the URDF to /tf_static
@@ -51,4 +54,7 @@ def generate_launch_description():
         output='screen',
     )
 
-    return LaunchDescription([gz_sim, state_publisher, spawn, bridge])
+    headless = DeclareLaunchArgument('headless', default_value='false',
+                                     description='true = no Gazebo window (server only)')
+
+    return LaunchDescription([headless, gz_sim, state_publisher, spawn, bridge])

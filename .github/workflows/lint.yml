@@ -143,3 +143,19 @@ jobs:
           apt-get install -y --no-install-recommends python3-pip python3-venv
       - name: Lesson 11 checks
         run: bash ci/sim2real_checks.sh
+
+  # Lesson 12: evolve the follower with a mock model, the real OpenEvolve with a fake model server,
+  # and score through ROS 2 (pretend robot, then headless Gazebo)
+  evolve:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            python3-pip python3-venv \
+            ros-jazzy-ros-gz-sim ros-jazzy-ros-gz-bridge ros-jazzy-robot-state-publisher
+      - name: Lesson 12 checks
+        run: bash ci/evolve_checks.sh
