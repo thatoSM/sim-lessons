@@ -1,0 +1,35 @@
+# Settings for the real OpenEvolve tool (pip install openevolve==0.4.1), pointed at your local Ollama.
+# Ollama listens on /v1 as an OpenAI-compatible server. Set OLLAMA_KEEP_ALIVE=60s in the Ollama
+# environment (the /v1 route cannot send keep_alive itself). Caps: 15 iterations, one evaluation at a time.
+max_iterations: 15
+random_seed: 42
+diff_based_evolution: false   # WHY: a 3B model cannot write reliable diffs; ask for a whole rewrite
+max_code_length: 6000
+enforce_evolve_blocks: true  # edits outside the EVOLVE-BLOCK markers are thrown away
+
+llm:
+  api_base: "http://localhost:11434/v1"
+  api_key: "ollama"           # Ollama ignores it, the client library insists on one
+  primary_model: "llama3.2:3b"
+  temperature: 0.8
+  max_tokens: 1200
+  timeout: 180
+  retries: 2
+
+prompt:
+  system_message: >-
+    You improve a robot waypoint follower in Python. The robot has delayed, sluggish motors.
+    Score = 50 for reaching waypoints in order, 35 for finishing fast, 15 for driving straight.
+    Keep class Controller with __init__(self, waypoints) and update(self, x, y, yaw, dt) returning
+    (speed, turn, reached). No imports. Max speed 0.4 m/s, max turn 1.5 rad/s.
+    Return the WHOLE file in one python code block, keeping the EVOLVE-BLOCK-START and
+    EVOLVE-BLOCK-END comment lines.
+
+database:
+  population_size: 20
+  num_islands: 1
+
+evaluator:
+  timeout: 60
+  parallel_evaluations: 1
+  cascade_evaluation: false

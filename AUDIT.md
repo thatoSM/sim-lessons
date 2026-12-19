@@ -115,3 +115,19 @@ Parts list: prices read from retailer pages on 13 Dec 2026 (Communica, PiShop, R
 - Ubuntu Server 24.04 + `ros-jazzy-ros-base` on the Pi; the driver over Wi-Fi with your PC (same `ROS_DOMAIN_ID`); real wheel radius, separation, `ticks_per_rev` and `max_wheel_speed` in `params_pi.yaml`.
 - Whether the real car matches the `Physics` ranges (Part 5 of the lesson says how to measure), and the policy on the real floor (start with `max_linear` 0.15 and a hand on the power switch).
 - Current prices before buying anything: they move, and the "Not checked" lines are guesses.
+
+## Lesson 12 (evolve the follower with a local model)
+
+Names checked: `openevolve==0.4.1` installed from PyPI and run for real (`openevolve-run <program> <evaluator> --config ... --iterations N --output ...`); config keys read from its `config.py` and loaded with `openevolve.config.load_config` (`llm.api_base`, `llm.primary_model`, `diff_based_evolution`, `enforce_evolve_blocks`, `evaluator.timeout`, `max_iterations`). Ollama's `/api/chat` body (`keep_alive`, `options.num_ctx`, `stream`) written from Ollama's documented API; the docs host is not reachable from the cloud, so the exact field names were **not** re-read this session.
+
+CI job `evolve` (real `ros:jazzy` container, CPU, no model, no network except pip): unit tests (scorer ignores a controller's own "reached" claim; speed and NaN clamping; the code checks reject imports, `open`, `eval`, `__class__`, syntax errors, over-long code; iteration and time caps, hard maximums; GPU temperature wait, give-up and no-`nvidia-smi` paths with fake readings; a hung candidate is killed and scores 0; request shape sent to a fake Ollama server); exercise starter fails and solution passes; `evolve.py --llm mock` raises the score; the **real OpenEvolve** run against a fake model server records an improvement and is stopped by `capped_run.py` rules; `score.py --backend ros` against Lesson 5's pretend ROS robot; and a best-effort headless Gazebo run (`sim.launch.py headless:=true`, scored through ROS).
+
+Also changed: `lesson-4/sim.launch.py` got a `headless` launch argument (default `false`, so Lesson 4 behaves as before).
+
+### Needs PC testing (L12)
+
+- **The real model.** Nobody has run `llama3.2:3b` in this loop: how many answers are rejected, whether any beats the start, how long one iteration takes on the GTX 1660 SUPER, and the VRAM it uses.
+- `nvidia-smi` inside WSL2 (temperature reading and the 80 C pause), and `keep_alive` really unloading the model after 60 s (`ollama ps`).
+- WSL reaching Ollama on Windows with `networkingMode=mirrored`; the Windows `py evolve.py --backend plain` route.
+- Gazebo headless on the real PC (`headless:=true`), run time per scoring run, and whether the pretend-robot winner holds up there.
+- `openevolve-run` with the real model: the prompt format a 3B model follows, and whether `enforce_evolve_blocks` copes with its answers.

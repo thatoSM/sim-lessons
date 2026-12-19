@@ -16,5 +16,6 @@ Beginner-friendly lessons for robot simulation: Windows + WSL2 + ROS 2 Jazzy + G
 | [Lesson 9](lesson-9/LESSON_9.md) | A camera on the robot and an ONNX (YOLO) object detector node |
 | [Lesson 10](lesson-10/LESSON_10.md) | Type a command, Gemini proposes a plan, a safety allow-list decides (capstone prototype) |
 | [Lesson 11](lesson-11/LESSON_11.md) | Sim-to-real prep: domain randomisation, a ROS 2 robot driver with mock hardware, a priced parts list (ZAR) |
+| [Lesson 12](lesson-12/LESSON_12.md) | Let a local language model (Ollama, OpenEvolve) evolve your PID follower, scored in headless Gazebo, with hard caps on time and GPU temperature |
 
 Scripts were written without a Windows test machine; if something fails, open an issue with the error text.
