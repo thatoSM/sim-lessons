@@ -131,3 +131,11 @@ Also changed: `lesson-4/sim.launch.py` got a `headless` launch argument (default
 - WSL reaching Ollama on Windows with `networkingMode=mirrored`; the Windows `py evolve.py --backend plain` route.
 - Gazebo headless on the real PC (`headless:=true`), run time per scoring run, and whether the pretend-robot winner holds up there.
 - `openevolve-run` with the real model: the prompt format a 3B model follows, and whether `enforce_evolve_blocks` copes with its answers.
+
+## Lesson 13 (SmolVLA explainer)
+
+An explainer plus a toy; SmolVLA itself was **not run** (Hugging Face is blocked from the cloud, and the download is probably over the 500 MB rule). Facts about SmolVLA (450M parameters, `lerobot/smolvla_base`, "CPU or one consumer GPU" claim, 4 hours on an A100 for the documented fine-tune, SO-100/SO-101 arms, the changed LeRobot command names) were read from the Hugging Face blog source on GitHub, the arXiv abstract and LeRobot's `smolvla.mdx`; no memory requirement is published. CI (job `python`): 8 unit tests of the toy (chunk length and limits, empty answer for an unknown sentence, async faster than sync, NaN/text/huge values clamped, no request while one is in flight), the exercise starter fails and the solution passes.
+
+### Needs PC testing (L13)
+
+- Nothing is installed or downloaded by this lesson. If you try the real model (see `BACKLOG.md`): the real file size, VRAM and CPU speed, and whether the LeRobot command names still match.
