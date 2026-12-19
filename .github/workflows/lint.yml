@@ -62,6 +62,12 @@ jobs:
           python memory_estimate.py
           if python check_exercise.py; then echo "starter should not pass"; exit 1; fi
           python check_exercise.py solution_try_first_before_opening/chunking.py
+      - name: Lesson 14 offline tests (protocol, fake board, serial hardware) and exercise
+        run: |
+          cd lesson-14
+          python -m unittest discover tests
+          if python check_exercise.py; then echo "starter should not pass"; exit 1; fi
+          python check_exercise.py solution_try_first_before_opening/reflex.py
       - name: Lesson 6 world and map are in sync
         run: python lesson-6/make_world.py --check
 
@@ -167,3 +173,16 @@ jobs:
             ros-jazzy-ros-gz-sim ros-jazzy-ros-gz-bridge ros-jazzy-robot-state-publisher
       - name: Lesson 12 checks
         run: bash ci/evolve_checks.sh
+
+  # Lesson 14: the Wokwi sketch must compile for an Arduino Uno (same compiler Wokwi uses for AVR boards)
+  arduino-compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install arduino-cli and the Uno core
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR=/usr/local/bin sh
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr
+      - name: Compile robot_fw for the Uno
+        run: arduino-cli compile --fqbn arduino:avr:uno --warnings all lesson-14/firmware/robot_fw
