@@ -1,0 +1,8 @@
+# Files that run inside Linux (WSL/Ubuntu) must keep LF line endings, even when
+# cloned on Windows. With CRLF, bash reads "pipefail\r" and fails with
+# "set: pipefail: invalid option name".
+*.sh            text eol=lf
+*.py            text eol=lf
+*.launch.py     text eol=lf
+CMakeLists.txt  text eol=lf
+package.xml     text eol=lf

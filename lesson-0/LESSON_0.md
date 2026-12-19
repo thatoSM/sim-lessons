@@ -58,6 +58,8 @@ Type your Ubuntu password when asked. The script prints `[1/6]` to `[6/6]`: loca
 
 Expected last lines: `Done! Close this Ubuntu window and open a new one`.
 
+If you see `\r` or `set: pipefail: invalid option name` errors, your copy has Windows line endings. Fix it with `sed -i 's/\r$//' ~/install_ros2.sh` and run `bash ~/install_ros2.sh` again.
+
 ## Part 5: Check that it works
 
 Close the Ubuntu window and open a new one.
