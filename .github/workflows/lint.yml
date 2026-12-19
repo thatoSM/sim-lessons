@@ -54,6 +54,14 @@ jobs:
           cd lesson-5
           python -m unittest discover tests
           python check_exercise.py solution_try_first_before_opening/line_follower.py
+      - name: Lesson 13 offline tests, toy and exercise
+        run: |
+          cd lesson-13
+          python -m unittest discover tests
+          python vla_toy.py
+          python memory_estimate.py
+          if python check_exercise.py; then echo "starter should not pass"; exit 1; fi
+          python check_exercise.py solution_try_first_before_opening/chunking.py
       - name: Lesson 6 world and map are in sync
         run: python lesson-6/make_world.py --check
 
