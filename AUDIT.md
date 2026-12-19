@@ -139,3 +139,15 @@ An explainer plus a toy; SmolVLA itself was **not run** (Hugging Face is blocked
 ### Needs PC testing (L13)
 
 - Nothing is installed or downloaded by this lesson. If you try the real model (see `BACKLOG.md`): the real file size, VRAM and CPU speed, and whether the LeRobot command names still match.
+
+## Lesson 14 (Wokwi and microcontroller basics)
+
+Facts read: Wokwi's free plan (unlimited simulations, public projects, virtual Wi-Fi) and its supported boards (Uno, Mega, ESP32, STM32, ATtiny85, Pi Pico) from wokwi.com/pricing and docs.wokwi.com. **Not confirmed:** the part type names and pin names in `wokwi/diagram.json` (`wokwi-arduino-uno`, `wokwi-led`, `wokwi-resistor`, `wokwi-hc-sr04`, `GND.1`, `TRIG`...), whether a free account is needed just to run, and that the Serial Monitor accepts typed input: all written from memory. The docs host is not reachable from the cloud.
+
+CI: job `python` runs 17 unit tests (protocol encode/parse and junk input, clamping, NaN to 0, the fake board's watchdog, obstacle reflex, double speed limit, garbage lines, lost replies, `close()` sends stop, Lesson 11's unchanged `DiffDriveOdometry` on the serial ticks, the sketch's constants and commands equal the Python copy, `diagram.json` is valid and its pins match the sketch) and the exercise starter/solution. Job `arduino-compile` compiles the sketch with `arduino-cli` for `arduino:avr:uno`.
+
+### Needs PC testing (L14)
+
+- The sketch inside Wokwi: parts load from `diagram.json`, LEDs react as the lesson says, the Serial Monitor takes input, the distance slider changes `D`.
+- `SerialHardware` with a real board over USB (`pip install pyserial`, COM port name, baud 115200, a short delay after opening the port because many Arduino boards reset when a port opens).
+- micro-ROS is only described, never run.
