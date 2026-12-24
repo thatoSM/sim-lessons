@@ -19,5 +19,6 @@ Beginner-friendly lessons for robot simulation: Windows + WSL2 + ROS 2 Jazzy + G
 | [Lesson 12](lesson-12/LESSON_12.md) | Let a local language model (Ollama, OpenEvolve) evolve your PID follower, scored in headless Gazebo, with hard caps on time and GPU temperature |
 | [Lesson 13](lesson-13/LESSON_13.md) | Stretch: what a vision-language-action model (SmolVLA) is, whether your PC could run it, and a toy of action chunks (explainer; the real run is in [BACKLOG.md](BACKLOG.md)) |
 | [Lesson 14](lesson-14/LESSON_14.md) | Microcontroller basics in the free Wokwi web simulator (needs internet), a serial protocol, and how a board joins the ROS 2 driver (micro-ROS) |
+| [Lesson 15](lesson-15/LESSON_15.md) | Say or type a command: a checked plan drives the simulated robot with Nav2. You write the plan checker and the stop rule |
 
 Scripts were written without a Windows test machine; if something fails, open an issue with the error text.

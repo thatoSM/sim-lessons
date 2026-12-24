@@ -1,0 +1,4 @@
+# For Windows (the microphone side)
+faster-whisper
+sounddevice
+numpy
