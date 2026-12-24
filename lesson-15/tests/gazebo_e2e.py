@@ -9,7 +9,10 @@ import threading
 import time
 
 import rclpy
+from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
+from rclpy.qos import qos_profile_sensor_data
+from sensor_msgs.msg import LaserScan
 
 LINES = []
 
@@ -31,6 +34,28 @@ def main():
     node = rclpy.create_node('e2e_watcher')
     odom = []
     node.create_subscription(Odometry, 'odom', lambda m: odom.append(m), 10)
+
+    seen = {}
+
+    def watch(kind, name):
+        node.create_subscription(kind, name, lambda m: seen.setdefault(name, []).append(m), qos_profile_sensor_data)
+
+    watch(LaserScan, 'scan')
+    for name in ('cmd_vel_nav', 'cmd_vel_smoothed', 'cmd_vel'):
+        watch(Twist, name)
+
+    def report():
+        """Printed when the robot will not move: what did the lidar see, and who asked for what speed?"""
+        for name, msgs in seen.items():
+            if name == 'scan':
+                r = msgs[-1].ranges
+                real = [v for v in r if math.isfinite(v)]
+                print(f'scan: {len(msgs)} msgs, frame {msgs[-1].header.frame_id}, {len(real)}/{len(r)} finite, '
+                      f'min {min(real, default=None)}, every 10th: {[round(v, 2) for v in r[::10]]}')
+            else:
+                print(f'{name}: {len(msgs)} msgs, max |x| {max(abs(m.linear.x) for m in msgs):.3f}, '
+                      f'max |z| {max(abs(m.angular.z) for m in msgs):.3f}')
+        print('odom position', position(), flush=True)
 
     def spin(seconds, until=None):
         end = time.monotonic() + seconds
@@ -82,7 +107,10 @@ def main():
     print('== stop while driving')
     send('go to the kitchen')
     start = position()
-    assert spin(90, lambda: math.dist(position(), start) > 0.5), 'the robot did not start driving'
+    seen.clear()
+    if not spin(90, lambda: math.dist(position(), start) > 0.5):
+        report()
+        raise AssertionError('the robot did not start driving')
     said_stop = time.monotonic()
     send('stop')
     assert spin(10, lambda: speed()[0] < 0.02 and speed()[1] < 0.05), 'the robot did not stop'
