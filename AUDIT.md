@@ -164,3 +164,6 @@ Needs PC testing:
 - [ ] `nvidia-smi` memory while driving, with and without the window
 - [ ] The Gemini planner with your key (CI never calls it)
 - [ ] The Sesotho phrases, checked by a first-language speaker
+
+The first real Gazebo + Nav2 run (this lesson's CI) found a Lesson 6 bug: the lidar saw the robot's own wheels,
+so Nav2 refused to drive. The lidar is now 3 cm higher (`lesson-6/robot.urdf`).
