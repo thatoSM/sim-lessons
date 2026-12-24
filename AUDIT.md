@@ -151,3 +151,19 @@ CI: job `python` runs 17 unit tests (protocol encode/parse and junk input, clamp
 - The sketch inside Wokwi: parts load from `diagram.json`, LEDs react as the lesson says, the Serial Monitor takes input, the distance slider changes `D`.
 - `SerialHardware` with a real board over USB (`pip install pyserial`, COM port name, baud 115200, a short delay after opening the port because many Arduino boards reset when a port opens).
 - micro-ROS is only described, never run.
+
+## Lesson 15 (voice to robot)
+
+CI runs the offline tests and a real headless Gazebo + Nav2 run (turn, stop while driving, continue, arrive)
+with software rendering and the rules only.
+
+Needs PC testing:
+- [ ] `sim.launch.py` with the Gazebo window in WSL, and the robot driving
+- [ ] `voice_windows.py`: your microphone, and whether it reaches Ubuntu on 127.0.0.1:8765
+- [ ] How long saying "stop" takes on your PC (Enter is the instant one)
+- [ ] `nvidia-smi` memory while driving, with and without the window
+- [ ] The Gemini planner with your key (CI never calls it)
+- [ ] The Sesotho phrases, checked by a first-language speaker
+
+The first real Gazebo + Nav2 run (this lesson's CI) found a Lesson 6 bug: the lidar saw the robot's own wheels,
+so Nav2 refused to drive. The lidar is now 3 cm higher (`lesson-6/robot.urdf`).

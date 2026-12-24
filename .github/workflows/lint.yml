@@ -198,3 +198,19 @@ jobs:
           arduino-cli core install arduino:avr
       - name: Compile robot_fw for the Uno
         run: arduino-cli compile --fqbn arduino:avr:uno --warnings all lesson-14/firmware/robot_fw
+
+  # Lesson 15: voice/typed commands -> checked plan -> Nav2 in real headless Gazebo
+  voice-robot:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            python3-pip python3-venv libgl1-mesa-dri libegl1 libegl-mesa0 \
+            ros-jazzy-ros-gz-sim ros-jazzy-ros-gz-bridge ros-jazzy-robot-state-publisher \
+            ros-jazzy-nav2-bringup ros-jazzy-nav2-simple-commander
+      - name: Lesson 15 checks
+        run: bash ci/voice_robot_checks.sh

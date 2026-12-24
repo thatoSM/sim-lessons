@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "commands": [
+    {
+      "id": "c01",
+      "en": "move forward",
+      "st": "tsamaya o ye pele",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c02",
+      "en": "move backward",
+      "st": "kgutlela morao",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c03",
+      "en": "move forward two metres",
+      "st": "tsamaya o ye pele dimitara tse pedi",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c04",
+      "en": "move backward one metre",
+      "st": "kgutlela morao mitara e le nngwe",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c05",
+      "en": "turn left",
+      "st": "reteleha ka ho le letshehadi",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c06",
+      "en": "turn right",
+      "st": "reteleha ka ho le letona",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c07",
+      "en": "turn around",
+      "st": "reteleha o shebe morao",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c08",
+      "en": "turn left ninety degrees",
+      "st": "reteleha ka ho le letshehadi dikgerata tse mashome a robong",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c09",
+      "en": "turn right ninety degrees",
+      "st": "reteleha ka ho le letona dikgerata tse mashome a robong",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c10",
+      "en": "stop",
+      "st": "ema",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c11",
+      "en": "stop right now",
+      "st": "ema hona jwale",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c12",
+      "en": "wait here",
+      "st": "emela mona",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c13",
+      "en": "continue",
+      "st": "tswela pele",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c14",
+      "en": "go faster",
+      "st": "eketsa lebelo",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c15",
+      "en": "go slower",
+      "st": "fokotsa lebelo",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c16",
+      "en": "go to the kitchen",
+      "st": "ya kitjhineng",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c17",
+      "en": "go to the bedroom",
+      "st": "ya kamoreng ya ho robala",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c18",
+      "en": "go to the lounge",
+      "st": "ya phaposing ya ho dula",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c19",
+      "en": "go to the bathroom",
+      "st": "ya kamoreng ya ho hlapela",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c20",
+      "en": "go to the garage",
+      "st": "ya karatjheng",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c21",
+      "en": "come here",
+      "st": "tloo mona",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c22",
+      "en": "follow me",
+      "st": "ntatele",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c23",
+      "en": "stop following me",
+      "st": "tlohela ho ntatela",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c24",
+      "en": "go back to the start",
+      "st": "kgutlela qalong",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c25",
+      "en": "go home",
+      "st": "kgutlela hae",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c26",
+      "en": "yes",
+      "st": "e",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c27",
+      "en": "no",
+      "st": "tjhe",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c28",
+      "en": "what is in front of you",
+      "st": "ho na le eng ka pela hao",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c29",
+      "en": "how much battery is left",
+      "st": "betri e setse e le kae",
+      "zu": "",
+      "af": ""
+    },
+    {
+      "id": "c30",
+      "en": "cancel that",
+      "st": "hlakola seo",
+      "zu": "",
+      "af": ""
+    }
+  ]
+}

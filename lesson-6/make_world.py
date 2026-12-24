@@ -25,7 +25,7 @@ BOXES = [
 ]
 
 RENDER_ENGINE = 'ogre2'  # if the lidar fails in WSL, try 'ogre' (older, more compatible) and rerun this script
-HEIGHT = 1.0  # walls are 1 m tall so the lidar (0.2 m up) sees them
+HEIGHT = 1.0  # walls are 1 m tall so the lidar (0.23 m up) sees them
 
 
 def world_sdf():
